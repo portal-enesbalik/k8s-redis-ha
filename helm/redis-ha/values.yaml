@@ -1,3 +1,4 @@
+
 redis:
   architecture: replication
 
@@ -16,7 +17,7 @@ redis:
       storageClass: local-path
       size: 2Gi
 
-    podAntiAffinityPreset: soft
+    podAntiAffinityPreset: hard
 
   replica:
     replicaCount: 2
@@ -26,7 +27,7 @@ redis:
       storageClass: local-path
       size: 1Gi
 
-    podAntiAffinityPreset: soft
+    podAntiAffinityPreset: hard
 
   sentinel:
     enabled: true
