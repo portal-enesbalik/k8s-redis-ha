@@ -1,0 +1,37 @@
+redis:
+  architecture: replication
+
+  global:
+    defaultStorageClass: local-path
+
+  auth:
+    enabled: true
+    sentinel: true
+    existingSecret: redis-auth
+    existingSecretPasswordKey: redis-password
+
+  master:
+    persistence:
+      enabled: true
+      storageClass: local-path
+      size: 2Gi
+
+    podAntiAffinityPreset: soft
+
+  replica:
+    replicaCount: 2
+
+    persistence:
+      enabled: true
+      storageClass: local-path
+      size: 1Gi
+
+    podAntiAffinityPreset: soft
+
+  sentinel:
+    enabled: true
+    masterSet: mymaster
+    quorum: 2
+
+    service:
+      type: ClusterIP

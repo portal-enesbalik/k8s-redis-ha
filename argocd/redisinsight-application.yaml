@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: redisinsight
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/portal-enesbalik/k8s-redis-ha.git
+    targetRevision: main
+    path: manifests/redisinsight
+    directory:
+      recurse: true
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: redis-system
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

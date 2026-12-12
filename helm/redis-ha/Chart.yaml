@@ -1,0 +1,10 @@
+apiVersion: v2
+name: redis-ha
+description: Redis High Availability with Sentinel
+type: application
+version: 1.0.0
+
+dependencies:
+  - name: redis
+    version: 28.3.16
+    repository: https://charts.bitnami.com/bitnami
